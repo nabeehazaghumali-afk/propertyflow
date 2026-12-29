@@ -1,10 +1,10 @@
-const OpenAI = require("openai");
+import OpenAI from "openai";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "Method not allowed. Use POST.",
@@ -125,7 +125,7 @@ Write the dealer's WhatsApp reply now.
 `;
 
     const response = await openai.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-5.4-mini",
+      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
       store: false,
       instructions,
       input,
@@ -149,4 +149,4 @@ Write the dealer's WhatsApp reply now.
       error: "Unable to generate a reply right now. Please try again.",
     });
   }
-};
+}
